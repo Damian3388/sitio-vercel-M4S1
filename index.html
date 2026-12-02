@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,13 +8,21 @@
 </head>
 <body>
 
-    <header>
-        <h1>Portafolio de Damián García</h1>
+    <header id="inicio">
+        <h1>Mi portafolio web</h1>
         <p>Estudiante de Programación - CECyTEH</p>
     </header>
 
+    <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#registro">Registro</a>
+    </nav>
+
     <main>
-        <section>
+        <section id="sobre-mi">
             <h2>Sobre mí</h2>
             <p>
                 Estoy aprendiendo a desarrollar páginas web y a desplegar
@@ -23,18 +30,64 @@
             </p>
         </section>
 
-        <section>
+        <section id="proyectos">
             <h2>Proyectos</h2>
             <ul>
                 <li>Aplicación web desplegada en Render (PaaS)</li>
                 <li>Portafolio estático desplegado en Vercel</li>
             </ul>
         </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Información de contacto de demostración:</p>
+            <p><strong>Correo:</strong> contacto@example.com</p>
+            <p><strong>Horario:</strong> Lunes a viernes, de 9:00 a 17:00.</p>
+        </section>
+
+        <section id="registro">
+            <h2>Registro de usuarios</h2>
+            <p>Completa el formulario con datos ficticios.</p>
+
+            <form id="formRegistro">
+                <label for="nombre">Nombre ficticio:</label>
+                <input type="text" id="nombre"
+                       placeholder="Usuario de prueba" required>
+
+                <label for="correo">Correo ficticio:</label>
+                <input type="email" id="correo"
+                       placeholder="usuario@example.com" required>
+
+                <label for="contrasena">Contraseña de prueba:</label>
+                <input type="password" id="contrasena"
+                       placeholder="Mínimo 6 caracteres"
+                       minlength="6" required>
+
+                <button type="submit">Registrarse</button>
+            </form>
+
+            <p id="mensaje" role="status"></p>
+            <a class="btn-inicio" href="#inicio">Regresar al inicio</a>
+        </section>
     </main>
 
     <footer>
         <p>Desplegado con Vercel | Módulo IV - Submódulo 1</p>
     </footer>
+
+    <script>
+        const formulario = document.getElementById("formRegistro");
+        const mensaje = document.getElementById("mensaje");
+
+        formulario.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            mensaje.textContent = "¡Registro de prueba exitoso!";
+            mensaje.classList.add("exito");
+
+            formulario.reset();
+        });
+    </script>
 
 </body>
 </html>
